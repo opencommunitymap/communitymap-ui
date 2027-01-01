@@ -7,6 +7,7 @@ import {
   useMatch,
   Link,
 } from 'react-router-dom';
+import { mapPath } from './mapPath';
 import queryString from 'query-string';
 import './App.css';
 
@@ -77,6 +78,9 @@ const FirebaseInitializer: React.FC<React.PropsWithChildren> = ({
 
 const embedBasename = '/embed';
 const isEmbed = window.location.pathname.indexOf(embedBasename) === 0;
+const hasSavedView = new URLSearchParams(window.location.hash.slice(1)).has(
+  'map'
+);
 const initialParams: InitialAppParams | null = window.location.search
   ? (queryString.parse(window.location.search, {
       parseNumbers: true,
@@ -101,13 +105,16 @@ const defaultCenter =
 const mapStyle = OPEN_FREE_MAP_STYLES[initialParams?.theme || 'standard'];
 
 const renderAuthor: RenderAuthorCallback = (userId, authorInfo) => (
-  <Link to={`/users/${userId}`}>{authorInfo?.name || 'Anonymous'}</Link>
+  <Link to={mapPath(`/users/${userId}`)}>
+    {authorInfo?.name || 'Anonymous'}
+  </Link>
 );
 
 const Home: React.FC = () => {
   const user = useAuth() || null;
   const [currentLocation, setCurrentLocation] = useState(defaultCenter);
-  const navigate = useNavigate();
+  const navigateTo = useNavigate();
+  const navigate = (path: string) => navigateTo(mapPath(path));
 
   const objectRouteMatch = useMatch('/object/:objectId');
 
@@ -136,6 +143,7 @@ const Home: React.FC = () => {
       </Paper>
       <CommunityMap
         defaultCenter={defaultCenter}
+        hash="map"
         mapStyle={mapStyle}
         onChange={(center) => setCurrentLocation(center)}
         showObjectId={objectRouteMatch?.params?.objectId}
@@ -145,7 +153,7 @@ const Home: React.FC = () => {
         }}
         onObjectModalClose={() => navigate('/')}
         centerPin={<Pin color="#147d70" />}
-        autolocate={initialParams?.autolocate}
+        autolocate={!hasSavedView && initialParams?.autolocate}
         filterOrigin={initialParams?.filterOrigin}
         profileWidget={<ProfileWidgetPlus />}
         renderAuthor={renderAuthor}

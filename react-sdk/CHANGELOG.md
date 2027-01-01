@@ -1,3 +1,8 @@
+## 0.1.0-rc12
+
+- Add an optional `hash` prop to `CommunityMap` and `Maps` for saving and
+  restoring the map view in the URL. It is disabled by default.
+
 ## 0.1.0-rc11
 
 - Replace the legacy `firebaseui` peer with FirebaseUI v7 React components and

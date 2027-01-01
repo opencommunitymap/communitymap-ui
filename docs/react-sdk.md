@@ -96,6 +96,7 @@ modal, and the default profile/navigation chrome.
 | `zoom` | `number` | Controlled zoom. |
 | `defaultCenter` | `Loc` | Initial centre (uncontrolled). Falls back to `42.69, 23.32`. |
 | `defaultZoom` | `number` | Initial zoom (uncontrolled). Falls back to `18`. |
+| `hash` | `boolean \| string` | Opt in to [MapLibre URL synchronization](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/MapOptions/#hash) on mount. Use `true` for the whole fragment or a name such as `"map"` for `#map=zoom/lat/lng`. Defaults to `false`. |
 | `data` | `ObjectItem[]` | Supply objects yourself; when present the SDK skips its own Firestore subscription entirely. |
 | `mapStyle` | `MapStyle` | MapLibre style URL or inline `StyleSpecification`. Defaults to OpenFreeMap Liberty. |
 | `centerPin` | `JSX.Element \| null` | Element drawn at the map centre. `null` hides it. |
@@ -136,7 +137,7 @@ you are building your own map instead of using `CommunityMap`.
 </Maps>
 ```
 
-`MapsProps`: `center`, `zoom`, `defaultCenter`, `defaultZoom`, `mapStyle`,
+`MapsProps`: `center`, `zoom`, `defaultCenter`, `defaultZoom`, `hash`, `mapStyle`,
 `centerPin`, `showZoomControls`, `onChange`. `MapItem` takes `lat`/`lng` numbers and
 renders its children in a MapLibre marker.
 

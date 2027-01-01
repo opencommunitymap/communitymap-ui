@@ -40,6 +40,12 @@ Currently you can filter to show only your objects on the map using optional `fi
 
 Optional `centerLat` and `centerLng` parameters define the default coordinates to the map.
 
+To bookmark or share a view, copy the map URL after panning or zooming.
+The fragment includes the zoom level and centre in that order, for example
+`#map=12/42.69/23.32` (zoom/latitude/longitude). A saved view takes
+precedence over `centerLat`, `centerLng` and `autolocate`. Check the location
+before sharing a link, especially after using geolocation.
+
 Optional `theme` selects the map style: `standard`, `silver` or `dark`. The default
 is `standard`.
 

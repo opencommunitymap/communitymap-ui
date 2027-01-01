@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Snackbar, Paper, Typography, Button } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { mapPath } from '../mapPath';
 
 export const PrivacyPolicy = () => {
   return (
@@ -126,7 +127,7 @@ export const CookieConsentBanner: React.FC = () => {
         <Typography variant="caption" color="text.secondary">
           This website or its third-party tools use cookies, which are necessary
           to its functioning. Read more in our{' '}
-          <Link to="/privacy">Privacy and Cookie Policy</Link>.
+          <Link to={mapPath('/privacy')}>Privacy and Cookie Policy</Link>.
         </Typography>
         <Button
           size="small"

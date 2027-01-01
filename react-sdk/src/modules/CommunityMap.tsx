@@ -21,6 +21,7 @@ import {
   NavigationWidget,
   RenderAuthorCallback,
   Maps,
+  MapsProps,
   MapItem,
   AuthProvider,
   MapStyle,
@@ -55,6 +56,8 @@ export interface CommunityMapProps {
   defaultCenter?: Loc;
   // Initial zoom
   defaultZoom?: number;
+  // Opt in to MapLibre URL hash synchronization, optionally under a named key
+  hash?: MapsProps['hash'];
 
   // MapLibre style URL or style specification
   mapStyle?: MapStyle;
@@ -99,6 +102,7 @@ const CommunityMapImpl: React.FC<CommunityMapProps> = ({
   zoom,
   defaultCenter,
   defaultZoom,
+  hash,
   renderObject,
   renderAuthor,
   showZoomControls,
@@ -178,6 +182,7 @@ const CommunityMapImpl: React.FC<CommunityMapProps> = ({
         zoom={zoom}
         defaultCenter={defaultCenter}
         defaultZoom={defaultZoom}
+        hash={hash}
         showZoomControls={showZoomControls}
         onChange={(center, bounds, zoom) => {
           setMapParams({ center, bounds });

@@ -30,6 +30,7 @@ import MailOutlineRounded from '@mui/icons-material/MailOutlineRounded';
 import LogoutRounded from '@mui/icons-material/LogoutRounded';
 import LoginRounded from '@mui/icons-material/LoginRounded';
 import { Link } from 'react-router-dom';
+import { mapPath } from '../mapPath';
 import { Login } from './Login';
 
 export const ProfileWidgetPlus: React.FC = () => {
@@ -107,7 +108,11 @@ export const ProfileWidgetPlus: React.FC = () => {
           </MenuItem>
         )}
         {user && (
-          <MenuItem component={Link} to="/my-messages" onClick={closeMenu}>
+          <MenuItem
+            component={Link}
+            to={mapPath('/my-messages')}
+            onClick={closeMenu}
+          >
             <ListItemIcon>
               <Badge badgeContent={unreadDialogs} color="secondary">
                 <MailOutlineRounded fontSize="small" />
@@ -117,10 +122,10 @@ export const ProfileWidgetPlus: React.FC = () => {
           </MenuItem>
         )}
         {user && <Divider />}
-        <MenuItem component={Link} to="/terms" onClick={closeMenu}>
+        <MenuItem component={Link} to={mapPath('/terms')} onClick={closeMenu}>
           Terms of Service
         </MenuItem>
-        <MenuItem component={Link} to="/privacy" onClick={closeMenu}>
+        <MenuItem component={Link} to={mapPath('/privacy')} onClick={closeMenu}>
           Privacy Policy
         </MenuItem>
         <Divider />
