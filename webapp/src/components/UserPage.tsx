@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { mapPath } from '../mapPath';
 import {
   useUserPublicInfo,
   useAuth,
@@ -56,7 +57,7 @@ export const UserPage: React.FC = () => {
           variant="contained"
           startIcon={<SendRounded />}
           component={Link}
-          to={`/direct-messages/${directMessageId(me.uid, userId)}`}
+          to={mapPath(`/direct-messages/${directMessageId(me.uid, userId)}`)}
         >
           Direct message
         </Button>

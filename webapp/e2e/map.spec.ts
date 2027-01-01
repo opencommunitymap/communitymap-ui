@@ -1,5 +1,55 @@
 import { expect, test } from '@playwright/test';
 
+test('restores a shared map view after moving and reloading', async ({
+  page,
+}) => {
+  const loads: { minLng: number; maxLng: number }[] = [];
+  page.on('console', async (message) => {
+    if (message.text().startsWith('Load by')) {
+      loads.push(await message.args()[1].jsonValue());
+    }
+  });
+  await page.route('https://tiles.openfreemap.org/styles/*', (route) =>
+    route.fulfill({ json: { version: 8, sources: {}, layers: [] } })
+  );
+  await page.goto('/embed?appId=demo&canAdd=false&centerLat=0&centerLng=0');
+  const canvas = page.locator('.maplibregl-canvas');
+  await expect(canvas).toBeVisible();
+  await expect.poll(() => loads.length).toBeGreaterThan(0);
+  const historyLength = await page.evaluate(() => history.length);
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+  await expect(page).toHaveURL(/#map=17\/0\/0$/);
+
+  await canvas.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/#map=17\/0\/0\.\d*[1-9]\d*$/);
+  const shared = new URL(page.url());
+  expect(shared.pathname).toBe('/embed');
+  expect(shared.searchParams.get('appId')).toBe('demo');
+  expect(shared.searchParams.get('canAdd')).toBe('false');
+  expect(await page.evaluate(() => history.length)).toBe(historyLength);
+
+  await expect
+    .poll(() => loads.some((b) => b.minLng + b.maxLng > 0.0001))
+    .toBe(true);
+  const before = loads[loads.length - 1];
+
+  // Opening and closing a dialog must keep the embed options and new view.
+  await page.getByRole('link', { name: 'Privacy and Cookie Policy' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(new URL(page.url()).hash).toBe(shared.hash);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await expect(page).toHaveURL(shared.href);
+
+  loads.length = 0;
+  await page.reload();
+  await expect(canvas).toBeVisible();
+  await expect.poll(() => loads.length).toBeGreaterThan(0);
+  expect(loads[0].minLng).toBeCloseTo(before.minLng, 5);
+  expect(loads[0].maxLng).toBeCloseTo(before.maxLng, 5);
+});
+
 test('keeps loading when zooming out and panning across world copies', async ({
   page,
 }) => {

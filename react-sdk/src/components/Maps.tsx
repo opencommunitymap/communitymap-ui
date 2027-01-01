@@ -1,7 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 import Map, { Marker, NavigationControl } from 'react-map-gl/maplibre';
 import type { MapRef, ViewState } from 'react-map-gl/maplibre';
-import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl';
+import type {
+  Map as MapLibreMap,
+  MapOptions,
+  StyleSpecification,
+} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Pin } from './Pin';
 import { Loc, MapBounds } from '..';
@@ -29,6 +33,7 @@ export interface MapsProps {
   zoom?: number;
   defaultCenter?: Loc;
   defaultZoom?: number;
+  hash?: MapOptions['hash'];
   mapStyle?: MapStyle;
   centerPin?: React.JSX.Element | null;
   showZoomControls?: boolean;
@@ -53,6 +58,7 @@ export const Maps: React.FC<MapsProps> = ({
   zoom,
   defaultCenter = DEFAULT_CENTER,
   defaultZoom = DEFAULT_ZOOM,
+  hash,
   mapStyle = OPEN_FREE_MAP_STYLES.standard,
   centerPin = <Pin />,
   showZoomControls = true,
@@ -106,6 +112,7 @@ export const Maps: React.FC<MapsProps> = ({
       <Map
         ref={mapRef}
         initialViewState={initialViewState.current}
+        hash={hash}
         mapStyle={mapStyle}
         style={{ width: '100%', height: '100%' }}
         onLoad={(event) => reportMapPosition(event.target)}

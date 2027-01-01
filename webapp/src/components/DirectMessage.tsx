@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { mapPath } from '../mapPath';
 import {
   useDirectMessage,
   useUserPublicInfo,
@@ -182,7 +183,9 @@ const DialogInfoItem: React.FC<{ info: DirectMessageInfo; me: AuthUser }> = ({
     <ListItem disablePadding divider className="direct-message-dialog">
       <ListItemButton
         component={Link}
-        to={`/direct-messages/${directMessageId(me?.uid || '', peerId)}`}
+        to={mapPath(
+          `/direct-messages/${directMessageId(me?.uid || '', peerId)}`
+        )}
       >
         <ListItemAvatar>
           <Avatar sx={{ bgcolor: unread ? 'primary.main' : 'action.disabled' }}>
